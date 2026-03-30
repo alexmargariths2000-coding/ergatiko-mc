@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Υπολογιστής Ωρών Εργασίας</title>
+</head>
+<body>
+  <h2>Υπολογιστής Ωρών Εργασίας</h2>
+
+  <label>Day (π.χ. Sunday): </label>
+  <input type="text" id="day" /><br/><br/>
+
+  <label>Start Hour (0-23): </label>
+  <input type="number" id="start" /><br/><br/>
+
+  <label>End Hour (0-23): </label>
+  <input type="number" id="end" /><br/><br/>
+
+  <button onclick="calculate()">Υπολόγισε ώρες</button>
+
+  <h3>Αποτελέσματα:</h3>
+  <pre id="result"></pre>
+
+<script>
+function calculate() {
+  const day = document.getElementById('day').value;
+  let start = parseInt(document.getElementById('start').value);
+  let end = parseInt(document.getElementById('end').value);
+
+  let A1=0, B1=0, C1=0, D1=0;
+
+  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  let dayIndex = days.findIndex(d => d.toLowerCase() === day.toLowerCase());
+  if(dayIndex === -1) {
+    document.getElementById('result').textContent = "Invalid day!";
+    return;
+  }
+
+  if(end < start) end += 24;
+
+  for(let i=start; i<end; i++) {
+    let hour = i % 24;
+    let currentDayIndex = (i >= 24) ? (dayIndex+1)%7 : dayIndex;
+    let isNight = (hour >= 22 || hour < 6);
+    let isSunday = (currentDayIndex === 6);
+
+    if(isSunday && isNight) D1++;
+    else if(isSunday) C1++;
+    else if(isNight) B1++;
+    else A1++;
+  }
+
+  document.getElementById('result').textContent = 
+    `A1 (day): ${A1}\nB1 (night): ${B1}\nC1 (Sunday day): ${C1}\nD1 (Sunday night): ${D1}`;
+}
+</script>
+</body>
+</html>
